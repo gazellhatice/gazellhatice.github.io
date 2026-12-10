@@ -1,1208 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Hatice Gazel — Software Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #0a0a0f;
-      --bg2: #111118;
-      --bg3: #16161f;
-      --card: #1a1a26;
-      --border: rgba(255,255,255,0.07);
-      --border2: rgba(255,255,255,0.12);
-      --text: #e8e8f0;
-      --muted: #8888a0;
-      --accent: #7c6af7;
-      --accent2: #a78bfa;
-      --accent3: #38bdf8;
-      --green: #34d399;
-      --pink: #f472b6;
-      --amber: #fbbf24;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    ::selection { background: var(--accent); color: #fff; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      cursor: none;
-    }
-
-    /* Custom cursor */
-    .cursor {
-      width: 10px; height: 10px;
-      background: var(--accent2);
-      border-radius: 50%;
-      position: fixed; pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%,-50%);
-      transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
-      mix-blend-mode: screen;
-    }
-    .cursor-ring {
-      width: 36px; height: 36px;
-      border: 1.5px solid rgba(167,139,250,0.5);
-      border-radius: 50%;
-      position: fixed; pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%,-50%);
-      transition: transform 0.12s ease-out, width 0.25s, height 0.25s;
-    }
-    a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
-
-    /* Noise overlay */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 1000; opacity: 0.4;
-    }
-
-    /* Grid background */
-    body::after {
-      content: '';
-      position: fixed; inset: 0;
-      background-image:
-        linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none; z-index: 0;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 60px;
-      border-bottom: 1px solid transparent;
-      transition: all 0.4s;
-    }
-    nav.scrolled {
-      background: rgba(10,10,15,0.85);
-      backdrop-filter: blur(20px);
-      border-bottom-color: var(--border);
-    }
-    .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--accent2); }
-    .nav-links { display: flex; gap: 36px; align-items: center; }
-    .nav-links a {
-      font-size: 0.82rem;
-      font-weight: 400;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute; bottom: -4px; left: 0; right: 0;
-      height: 1px; background: var(--accent2);
-      transform: scaleX(0); transform-origin: right;
-      transition: transform 0.3s ease;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
-
-    /* Lang toggle */
-    .lang-toggle {
-      display: flex; gap: 0;
-      border: 1px solid var(--border2);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .lang-btn {
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      font-family: 'DM Mono', monospace;
-      font-weight: 500;
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      cursor: none;
-      transition: all 0.2s;
-      letter-spacing: 0.05em;
-    }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    /* SECTIONS */
-    section { position: relative; z-index: 1; }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      justify-content: center;
-      padding: 120px 60px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-glow {
-      position: absolute;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
-      top: -100px; right: -100px;
-      pointer-events: none;
-      animation: glowPulse 6s ease-in-out infinite;
-    }
-    .hero-glow2 {
-      position: absolute;
-      width: 400px; height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
-      bottom: 50px; left: -80px;
-      pointer-events: none;
-      animation: glowPulse 8s ease-in-out infinite 2s;
-    }
-    @keyframes glowPulse {
-      0%, 100% { opacity: 0.6; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.08); }
-    }
-
-    .hero-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--accent2);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.2s;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 40px; height: 1px;
-      background: var(--accent2);
-    }
-    .hero-name {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      margin-bottom: 32px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.4s;
-    }
-    .hero-name .line2 {
-      display: block;
-      -webkit-text-stroke: 1px rgba(255,255,255,0.3);
-      color: transparent;
-    }
-    .hero-desc {
-      max-width: 560px;
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: var(--muted);
-      margin-bottom: 48px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.6s;
-    }
-    .hero-desc strong { color: var(--text); font-weight: 500; }
-    .hero-ctas {
-      display: flex; gap: 16px; flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.8s;
-    }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      transition: all 0.25s;
-      border: none; cursor: none;
-    }
-    .btn-primary:hover {
-      background: var(--accent2);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(124,106,247,0.35);
-    }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 28px;
-      background: transparent;
-      color: var(--text);
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: 1px solid var(--border2);
-      transition: all 0.25s;
-      cursor: none;
-    }
-    .btn-ghost:hover {
-      border-color: var(--accent2);
-      color: var(--accent2);
-      transform: translateY(-2px);
-    }
-    .hero-scroll {
-      position: absolute; bottom: 40px; left: 60px;
-      display: flex; align-items: center; gap: 12px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 1.2s;
-    }
-    .scroll-line {
-      width: 1px; height: 60px;
-      background: linear-gradient(to bottom, var(--accent2), transparent);
-      animation: scrollLine 2s ease-in-out infinite;
-    }
-    @keyframes scrollLine {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 1; }
-    }
-
-    /* STATUS BADGE */
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 16px;
-      background: rgba(52,211,153,0.08);
-      border: 1px solid rgba(52,211,153,0.2);
-      border-radius: 100px;
-      font-size: 0.78rem;
-      color: var(--green);
-      letter-spacing: 0.04em;
-      margin-bottom: 48px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.1s;
-    }
-    .status-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      animation: blink 2s ease-in-out infinite;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52,211,153,0.4); }
-      50% { opacity: 0.6; box-shadow: 0 0 0 5px rgba(52,211,153,0); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ABOUT */
-    #about {
-      padding: 120px 60px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent2);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .section-label::before {
-      content: '';
-      display: inline-block;
-      width: 28px; height: 1px;
-      background: var(--accent2);
-    }
-    .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 28px;
-    }
-    .about-text {
-      font-size: 1rem;
-      line-height: 1.85;
-      color: var(--muted);
-    }
-    .about-text p + p { margin-top: 18px; }
-    .about-text strong { color: var(--text); font-weight: 500; }
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 48px;
-    }
-    .stat-card {
-      padding: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-    .stat-card:hover {
-      border-color: var(--border2);
-      transform: translateY(-3px);
-    }
-    .stat-number {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--accent2);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    /* Skills visual */
-    .skills-visual {
-      position: relative;
-    }
-    .skills-cloud {
-      display: flex; flex-wrap: wrap; gap: 10px;
-    }
-    .skill-pill {
-      padding: 8px 16px;
-      border-radius: 100px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      font-family: 'DM Mono', monospace;
-      border: 1px solid;
-      transition: all 0.25s;
-      cursor: default;
-    }
-    .skill-pill:hover { transform: translateY(-2px) scale(1.03); }
-    .skill-pill.lang { background: rgba(124,106,247,0.08); border-color: rgba(124,106,247,0.3); color: var(--accent2); }
-    .skill-pill.framework { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.3); color: var(--accent3); }
-    .skill-pill.tool { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); color: var(--amber); }
-    .skill-pill.ai { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3); color: var(--green); }
-    .skill-pill.db { background: rgba(244,114,182,0.08); border-color: rgba(244,114,182,0.3); color: var(--pink); }
-
-    .skills-legend {
-      display: flex; flex-wrap: wrap; gap: 16px;
-      margin-bottom: 24px;
-    }
-    .legend-item {
-      display: flex; align-items: center; gap: 7px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-    }
-    .legend-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-    }
-
-    /* PROJECTS */
-    #projects {
-      padding: 120px 60px;
-    }
-    .projects-header {
-      display: flex; justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 60px;
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      display: flex; flex-direction: column;
-      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-      position: relative;
-      overflow: hidden;
-      cursor: none;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent3));
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .project-card:hover {
-      border-color: var(--border2);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
-    }
-    .project-card:hover::before { opacity: 1; }
-    .project-card.featured {
-      grid-column: span 2;
-      background: linear-gradient(135deg, rgba(124,106,247,0.08) 0%, var(--card) 60%);
-      border-color: rgba(124,106,247,0.2);
-    }
-    .project-icon {
-      width: 48px; height: 48px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 20px;
-    }
-    .project-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px;
-      border-radius: 100px;
-      font-size: 0.7rem;
-      font-family: 'DM Mono', monospace;
-      font-weight: 500;
-      margin-bottom: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .badge-ai { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
-    .badge-cv { background: rgba(244,114,182,0.1); color: var(--pink); border: 1px solid rgba(244,114,182,0.2); }
-    .badge-web { background: rgba(56,189,248,0.1); color: var(--accent3); border: 1px solid rgba(56,189,248,0.2); }
-    .badge-ml { background: rgba(251,191,36,0.1); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
-    .project-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-    .project-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.7;
-      flex: 1;
-      margin-bottom: 20px;
-    }
-    .project-tags {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 20px;
-    }
-    .project-tag {
-      padding: 3px 10px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-    }
-    .project-links {
-      display: flex; gap: 12px; margin-top: auto;
-    }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-      font-weight: 500;
-    }
-    .project-link:hover { color: var(--accent2); }
-    .project-link svg { width: 14px; height: 14px; }
-    .finalist-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px;
-      background: rgba(251,191,36,0.1);
-      border: 1px solid rgba(251,191,36,0.25);
-      border-radius: 100px;
-      font-size: 0.72rem;
-      color: var(--amber);
-      font-family: 'DM Mono', monospace;
-      margin-top: 16px;
-      align-self: flex-start;
-    }
-
-    /* EXPERIENCE */
-    #experience {
-      padding: 120px 60px;
-    }
-    .timeline {
-      margin-top: 60px;
-      position: relative;
-    }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 12px; bottom: 0;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-    }
-    .timeline-item {
-      padding-left: 40px;
-      padding-bottom: 48px;
-      position: relative;
-    }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -4px; top: 8px;
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: var(--accent2);
-      box-shadow: 0 0 12px rgba(167,139,250,0.6);
-    }
-    .timeline-date {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent2);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .timeline-company {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-    .timeline-role {
-      font-size: 0.88rem;
-      color: var(--accent3);
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-    .timeline-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 600px;
-    }
-    .timeline-tags {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      margin-top: 12px;
-    }
-
-    /* ACHIEVEMENTS */
-    #achievements {
-      padding: 80px 60px 120px;
-    }
-    .achievements-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 60px;
-    }
-    .achievement-card {
-      padding: 28px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      transition: all 0.3s;
-    }
-    .achievement-card:hover {
-      border-color: var(--border2);
-      transform: translateY(-3px);
-    }
-    .achievement-icon {
-      font-size: 1.6rem;
-      margin-bottom: 16px;
-    }
-    .achievement-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-    .achievement-org {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* CONTACT */
-    #contact {
-      padding: 120px 60px;
-      text-align: center;
-      position: relative;
-    }
-    .contact-glow {
-      position: absolute;
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(124,106,247,0.1) 0%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .contact-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin-bottom: 24px;
-      position: relative;
-    }
-    .contact-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 440px;
-      margin: 0 auto 48px;
-      line-height: 1.7;
-    }
-    .contact-links {
-      display: flex; justify-content: center;
-      gap: 16px; flex-wrap: wrap;
-      position: relative;
-    }
-    .contact-chip {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px;
-      background: var(--card);
-      border: 1px solid var(--border2);
-      border-radius: 100px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: all 0.25s;
-    }
-    .contact-chip:hover {
-      border-color: var(--accent2);
-      color: var(--accent2);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(167,139,250,0.2);
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 32px 60px;
-      border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      position: relative; z-index: 1;
-    }
-    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    footer a:hover { color: var(--accent2); }
-
-    /* REVEAL ANIMATIONS */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      .hero, #about, #projects, #experience, #achievements, #contact { padding-left: 24px; padding-right: 24px; }
-      #about { grid-template-columns: 1fr; gap: 48px; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .project-card.featured { grid-column: span 1; }
-      .achievements-grid { grid-template-columns: 1fr 1fr; }
-      footer { flex-direction: column; gap: 12px; text-align: center; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hatice Gazel, yazılım mühendisi</title>
+<meta name="description" content="Hatice Gazel, yazılım mühendisi. Kurumsal yazılım, ödeme sistemleri ve yapay zekâ alanlarındaki deneyimi ve projeleri.">
+<meta name="theme-color" content="#C4122E">
+<link rel="canonical" href="https://gazellhatice.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gazellhatice.github.io/">
+<meta property="og:title" content="Hatice Gazel, yazılım mühendisi">
+<meta property="og:description" content="Kurumsal yazılım, ödeme sistemleri ve yapay zekâ.">
+<meta property="og:image" content="https://gazellhatice.github.io/img/paylasim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simge.svg" type="image/svg+xml">
+<script>
+/* Sayfa çizilmeden dili belirle: önce kayıtlı seçim, yoksa tarayıcı dili */
+(function () {
+  var d = null;
+  try { d = localStorage.getItem('dil'); } catch (e) {}
+  if (d !== 'tr' && d !== 'en') d = /^tr/i.test(navigator.language || 'tr') ? 'tr' : 'en';
+  document.documentElement.lang = d;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#icerik"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- NAV -->
-  <nav id="nav">
-    <a href="#" class="nav-logo">HG<span>.</span></a>
-    <div class="nav-links">
-      <a href="#about" data-tr="nav_about">About</a>
-      <a href="#projects" data-tr="nav_projects">Projects</a>
-      <a href="#experience" data-tr="nav_experience">Experience</a>
-      <a href="#contact" data-tr="nav_contact">Contact</a>
-    </div>
-    <div class="lang-toggle">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('tr')">TR</button>
+<header class="hero">
+  <nav class="top" aria-label="Menü / Menu">
+    <a href="#projeler"><span lang="tr">Projeler</span><span lang="en">Projects</span></a>
+    <a href="#deneyim"><span lang="tr">Deneyim</span><span lang="en">Experience</span></a>
+    <a href="#oduller"><span lang="tr">Ödüller</span><span lang="en">Awards</span></a>
+    <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+    <div class="dil" role="group" aria-label="Dil / Language">
+      <button type="button" data-dil="tr" aria-label="Türkçe">TR</button>
+      <button type="button" data-dil="en" aria-label="English">EN</button>
     </div>
   </nav>
+  <div class="intro">
+    <h1>Hatice<br>Gazel</h1>
+    <p class="lead"><span lang="tr">Yazılım mühendisiyim. Kurumsal yazılım, ödeme sistemleri ve yapay zekâ alanlarında deneyimim var.</span><span lang="en">I’m a software engineer with experience in enterprise software, payment systems and artificial intelligence.</span></p>
+    <p class="cta"><a class="btn" href="#projeler"><span lang="tr">Projelerime bakın</span><span lang="en">See my projects</span></a><a href="https://github.com/gazellhatice" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/haticegazel" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+  <div class="portrait"><img src="img/hatice.webp" width="720" height="765" alt="Hatice Gazel" data-alt-en="Hatice Gazel"></div>
+</header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-glow"></div>
-    <div class="hero-glow2"></div>
-    <div class="status-badge">
-      <span class="status-dot"></span>
-      <span data-tr="hero_status">Available for opportunities</span>
-    </div>
-    <p class="hero-eyebrow" data-tr="hero_eyebrow">Software Engineer · AI & Mobile</p>
-    <h1 class="hero-name">
-      Hatice
-      <span class="line2">Gazel</span>
-    </h1>
-    <p class="hero-desc" data-tr="hero_desc">
-      Building <strong>AI-powered applications</strong> and scalable software solutions. 
-      Focused on mobile development, machine learning, and creating technology for social good.
-    </p>
-    <div class="hero-ctas">
-      <a href="#projects" class="btn-primary" data-tr="hero_cta1">View Projects ↓</a>
-      <a href="#contact" class="btn-ghost" data-tr="hero_cta2">Get in Touch</a>
-    </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      <span data-tr="hero_scroll">Scroll</span>
-    </div>
-  </section>
+<main id="icerik">
+<section class="about" id="hakkimda">
+  <p class="big"><span lang="tr">İki yılı aşkın süre Garanti BBVA Teknoloji’nin ödeme sistemleri ve dijital çözümler ekiplerinde yer aldım.</span><span lang="en">I spent more than two years at Garanti BBVA Technology, in the payment systems and digital solutions teams.</span></p>
+  <div class="facts">
+    <p><span lang="tr">Kredi kartı başvuru sürecine, yüksek erişilebilirlikli ödeme sistemlerine, mobil ve web bankacılığı ürünlerine katkı sağladım. EHSİM’de dokümanlarda arama yapıp soruları yanıtlayan bir yapay zekâ asistanı geliştirdim.</span><span lang="en">I contributed to the credit card application process, high-availability payment systems, and mobile and web banking products. At EHSİM I developed an AI assistant that searches documents and answers questions.</span></p>
+    <p><span lang="tr">Projelerimde ağırlıklı olarak Java, Spring Boot ve Python kullanıyorum. Çalışmalarımı ve kodlarını aşağıda inceleyebilirsiniz.</span><span lang="en">I mostly use Java, Spring Boot and Python in my projects. You can see the work and its code below.</span></p>
+  </div>
+</section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="reveal">
-      <p class="section-label" data-tr="about_label">About Me</p>
-      <h2 class="section-title" data-tr="about_title">Passionate builder.<br>Curious explorer.</h2>
-      <div class="about-text">
-        <p data-tr="about_p1">I'm a <strong>Software Engineering student</strong> at İnönü University with hands-on industry experience at Garanti BBVA Technology and EHSİM. I specialise in AI, mobile development, and full-stack engineering.</p>
-        <p data-tr="about_p2">My work spans from building <strong>RAG-based chatbots</strong> and computer vision systems to developing Flutter mobile apps with machine learning backends. I aim to build technology that creates real-world impact.</p>
+<section class="projects" id="projeler">
+  <h2><span lang="tr">Projeler</span><span lang="en">Projects</span></h2>
+  <nav class="chips" aria-label="Proje grupları / Project groups">
+    <a href="#yayinda"><span lang="tr">Yayında</span><span lang="en">Live</span></a>
+    <a href="#yapay-zeka"><span lang="tr">Yapay zekâ</span><span lang="en">AI</span></a>
+    <a href="#web"><span lang="tr">Web ve backend</span><span lang="en">Web and backend</span></a>
+    <a href="#veri"><span lang="tr">Veri analitiği</span><span lang="en">Data analytics</span></a>
+    <a href="#diger"><span lang="tr">Diğerleri</span><span lang="en">More</span></a>
+  </nav>
+
+  <section class="group" id="yayinda">
+    <div class="group-head"><h3><span lang="tr">Yayında olanlar</span><span lang="en">Live projects</span></h3><p><span lang="tr">Tarayıcıda açıp inceleyebileceğiniz dört uygulama.</span><span lang="en">Four applications you can open in your browser.</span></p></div>
+    <article class="feature">
+      <div class="stage red">
+        <button type="button" class="shot wide" data-zoom><img src="img/irade.webp" width="1500" height="938" alt="İRADE ana sayfası: Dolandırıcılığı yaşamadan önce tanıyın" data-alt-en="İRADE home page" loading="lazy"></button>
+        <button type="button" class="shot phone" data-zoom><img src="img/irade-karar.webp" width="560" height="1212" alt="İRADE tatbikatında karar anı: ses tıpatıp torununuzun sesi, ne yaparsınız?" data-alt-en="Decision step in an İRADE simulation" loading="lazy"></button>
       </div>
-      <div class="about-stats">
-        <div class="stat-card">
-          <div class="stat-number">5+</div>
-          <div class="stat-label" data-tr="stat1">Years of experience</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">5</div>
-          <div class="stat-label" data-tr="stat2">AI/ML Projects</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">6</div>
-          <div class="stat-label" data-tr="stat3">Industry roles</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">2×</div>
-          <div class="stat-label" data-tr="stat4">Award winner</div>
-        </div>
+      <div class="copy">
+            <h4>İRADE</h4>
+            <p class="award"><span lang="tr">Stardust Ethics &amp; Society Lab programında ilk üç proje arasında yer aldı</span><span lang="en">Among the top three projects at the Stardust Ethics &amp; Society Lab</span></p><p><span lang="tr">İnsanlar dolandırıcılığı başlarına geldiğinde öğreniyor. İRADE, yapay zekâ ile taklit edilmiş sesten sahte banka aramasına kadar 12 senaryoyu güvenli bir ortamda yaşatıyor; karar anında ne yapacağınızı önceden deniyorsunuz.</span><span lang="en">Most people learn about fraud when it happens to them. İRADE lets you live through 12 scenarios safely, from cloned voices to fake bank calls, so you can practise the decision before it counts.</span></p><p><span lang="tr">Bireyler, aileler ve kurumlar için ayrı akışları, doğrulama aracı, rehberi ve “gerçek mi, yapay zekâ mı?” oyunu var. Türkçe ve İngilizce.</span><span lang="en">It has separate flows for individuals, families and organisations, a verification tool, a guide and a “real or AI?” game. Available in Turkish and English.</span></p>
+            <ul class="tech"><li>Next.js</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li></ul>
+            <p class="links"><a href="https://irade-tau.vercel.app" target="_blank" rel="noopener"><span lang="tr">Siteyi aç</span><span lang="en">Open the site</span></a></p>
       </div>
-    </div>
-    <div class="skills-visual reveal" style="transition-delay: 0.15s">
-      <p class="section-label" data-tr="skills_label">Tech Stack</p>
-      <div class="skills-legend">
-        <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div><span data-tr="legend_lang">Languages</span></div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div><span data-tr="legend_fw">Frameworks</span></div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div><span data-tr="legend_tools">Tools</span></div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div><span>AI / ML</span></div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div><span data-tr="legend_db">Database</span></div>
+    </article>
+    <article class="feature flip">
+      <div class="stage wine">
+        <button type="button" class="shot wide" data-zoom><img src="img/nefeskent.webp" width="1500" height="938" alt="NefesKent mahalle ekranı: sıcaklık, hava kalitesi ve yeşil alan verileri" data-alt-en="NefesKent neighbourhood view with heat, air quality and green space data" loading="lazy"></button>
+        <button type="button" class="shot phone" data-zoom><img src="img/nefeskent-mobil.webp" width="560" height="1212" alt="NefesKent telefon görünümü" data-alt-en="NefesKent on a phone" loading="lazy"></button>
       </div>
-      <div class="skills-cloud">
-        <span class="skill-pill lang">Python</span>
-        <span class="skill-pill lang">Java</span>
-        <span class="skill-pill lang">C / C++</span>
-        <span class="skill-pill lang">JavaScript</span>
-        <span class="skill-pill lang">SQL</span>
-        <span class="skill-pill lang">HTML / CSS</span>
-        <span class="skill-pill framework">Flutter</span>
-        <span class="skill-pill framework">React.js</span>
-        <span class="skill-pill framework">Spring Boot</span>
-        <span class="skill-pill framework">Flask</span>
-        <span class="skill-pill framework">Vue.js</span>
-        <span class="skill-pill framework">Node.js</span>
-        <span class="skill-pill tool">Git / GitHub</span>
-        <span class="skill-pill tool">Docker</span>
-        <span class="skill-pill tool">AWS</span>
-        <span class="skill-pill tool">Linux</span>
-        <span class="skill-pill tool">Postman</span>
-        <span class="skill-pill ai">TensorFlow</span>
-        <span class="skill-pill ai">Scikit-learn</span>
-        <span class="skill-pill ai">YOLO</span>
-        <span class="skill-pill ai">HuggingFace</span>
-        <span class="skill-pill ai">OpenCV</span>
-        <span class="skill-pill ai">LLM / RAG</span>
-        <span class="skill-pill db">PostgreSQL</span>
-        <span class="skill-pill db">Firebase</span>
-        <span class="skill-pill db">MongoDB</span>
-        <span class="skill-pill db">MySQL</span>
-        <span class="skill-pill db">Supabase</span>
+      <div class="copy">
+            <h4>NefesKent</h4>
+            <p><span lang="tr">Aşırı sıcak, hava kirliliği ve yeşil alan eksikliği her mahalleyi aynı etkilemiyor. NefesKent bu riskleri mahalle ölçeğinde görünür kılan bir iklim platformu.</span><span lang="en">Extreme heat, air pollution and missing green space do not hit every neighbourhood equally. NefesKent is a climate platform that shows those risks neighbourhood by neighbourhood.</span></p><p><span lang="tr">Vatandaş mahallesinin karnesini görüyor, belediye önceliklerini ve müdahale senaryolarını karşılaştırıyor, araştırmacı ham veriye ve yönteme ulaşıyor.</span><span lang="en">Residents see their neighbourhood’s report card, municipalities compare priorities and interventions, and researchers get the raw data and the method.</span></p>
+            <ul class="tech"><li>React</li><li>FastAPI</li><li>Leaflet</li><li>Chart.js</li></ul>
+            <p class="links"><a href="https://nefeskent.vercel.app" target="_blank" rel="noopener"><span lang="tr">Siteyi aç</span><span lang="en">Open the site</span></a><a href="https://github.com/gazellhatice/nefeskent" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
       </div>
+    </article>
+    <div class="pair">
+      <article>
+        <div class="stage rose"><button type="button" class="shot" data-zoom><img src="img/harcama-kocu.webp" width="1400" height="813" alt="Kişisel Harcama Koçu tanıtım sayfası" data-alt-en="Personal Spending Coach landing page" loading="lazy"></button></div>
+            <h4><span lang="tr">Kişisel Harcama Koçu</span><span lang="en">Personal Spending Coach</span></h4>
+            <p><span lang="tr">Gelir ve giderinizi takip eden, kayıtlarınızı okuyup bütçeniz hakkında sizinle konuşan Türkçe finans uygulaması. Android, iOS ve web aynı hesapla çalışıyor; telefonda internet yokken de kayıt tutuyor.</span><span lang="en">A Turkish finance app that tracks income and spending, reads your records and talks to you about your budget. Android, iOS and web share one account, and the mobile app keeps working offline.</span></p>
+            <ul class="tech"><li>Flutter</li><li>Firebase</li><li>Node.js</li><li>SQLite</li><li><span lang="tr">Yapay zekâ asistanı</span><span lang="en">AI assistant</span></li></ul>
+            <p class="links"><a href="https://kisisel-harcama-kocu.web.app" target="_blank" rel="noopener"><span lang="tr">Uygulamayı aç</span><span lang="en">Open the app</span></a><a href="https://github.com/gazellhatice/kisisel-finans-kocu" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+      </article>
+      <article>
+        <div class="stage plum"><button type="button" class="shot" data-zoom><img src="img/qkart.webp" width="1400" height="875" alt="QKart motivasyon kartı oluşturma ekranı" data-alt-en="QKart motivation card editor" loading="lazy"></button></div>
+            <h4>QKart</h4>
+            <p><span lang="tr">QR kod, motivasyon kartı ve dijital kartvizit hazırlayıp indirebileceğiniz ücretsiz bir araç. Her şey tarayıcıda oluyor, girdiğiniz bilgiler sunucuya gitmiyor.</span><span lang="en">A free tool for making and downloading QR codes, motivation cards and digital business cards. Everything runs in the browser, so what you type never reaches a server.</span></p>
+            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <p class="links"><a href="https://gazellhatice.github.io/UpSchool-2026/" target="_blank" rel="noopener"><span lang="tr">Siteyi aç</span><span lang="en">Open the site</span></a><a href="https://github.com/gazellhatice/UpSchool-2026" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+      </article>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="projects-header reveal">
-      <div>
-        <p class="section-label" data-tr="proj_label">Personal Projects</p>
-        <h2 class="section-title" data-tr="proj_title">Things I've built.</h2>
+  <section class="group" id="yapay-zeka">
+    <div class="group-head"><h3><span lang="tr">Yapay zekâ ve görüntü işleme</span><span lang="en">AI and computer vision</span></h3><p><span lang="tr">Tahmin, nesne algılama ve sınıflandırma çalışmaları. Ekran görselleri temsili çizimdir.</span><span lang="en">Prediction, object detection and classification work. Screen images are illustrations.</span></p></div>
+    <article class="parade">
+      <div class="copy">
+            <h4>AIRMIND</h4>
+            <p class="award"><span lang="tr">Teknofest 2025 finalisti, Çevre ve Enerji Teknolojileri</span><span lang="en">Teknofest 2025 finalist, Environment and Energy Technologies</span></p><p><span lang="tr">Bulunduğunuz yerin hava kalitesini gösteren, gelecek günleri tahmin eden ve astım gibi sağlık durumunuza göre öneri veren mobil uygulama. Tahmin modeli 2019–2024 arası hava verileriyle eğitildi; içinde soru sorabileceğiniz bir asistan da var.</span><span lang="en">A mobile app that shows the air quality where you are, predicts the coming days and gives advice based on conditions such as asthma. The model was trained on air data from 2019 to 2024, and there is an assistant you can ask questions.</span></p>
+            <ul class="tech"><li>Flutter</li><li>Flask</li><li>Scikit-learn</li><li>PostgreSQL</li><li>Firebase</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/AirMind" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
       </div>
-      <a href="https://github.com/gazellhatice" target="_blank" class="btn-ghost" style="margin-bottom:4px" data-tr="proj_all">All on GitHub →</a>
+      <div class="phones" tabindex="0" role="group" aria-label="AIRMIND">
+        <button type="button" class="shot phone" data-zoom><img src="img/airmind-konum.webp" width="560" height="1190" alt="AIRMIND: bulunduğunuz konumun hava kalitesi" data-alt-en="AIRMIND: air quality at your location" loading="lazy"></button>
+        <button type="button" class="shot phone" data-zoom><img src="img/airmind-tahmin.webp" width="560" height="1190" alt="AIRMIND: hava kalitesi tahmini" data-alt-en="AIRMIND: air quality prediction" loading="lazy"></button>
+        <button type="button" class="shot phone" data-zoom><img src="img/airmind-gunluk.webp" width="560" height="1190" alt="AIRMIND: güne ve sağlık durumuna göre öneriler" data-alt-en="AIRMIND: advice for the day and your health" loading="lazy"></button>
+        <button type="button" class="shot phone" data-zoom><img src="img/airmind-asistan.webp" width="560" height="1190" alt="AIRMIND: asistanla sohbet" data-alt-en="AIRMIND: chat with the assistant" loading="lazy"></button>
+        <button type="button" class="shot phone" data-zoom><img src="img/airmind-kayit.webp" width="560" height="1190" alt="AIRMIND: sağlık durumunu soran kayıt ekranı" data-alt-en="AIRMIND: sign-up with health questions" loading="lazy"></button>
+      </div>
+    </article>
+    <div class="pair">
+      <article>
+        <div class="stage wine"><button type="button" class="shot" data-zoom><img src="img/nasa-panel.webp" width="1400" height="875" alt="NASA TEMPO projesinin hava kalitesi paneli ve haritası" data-alt-en="Air quality dashboard and map of the NASA TEMPO project" loading="lazy"></button></div>
+            <h4>NASA TEMPO</h4>
+            <p class="award"><span lang="tr">NASA Space Apps Challenge projesi</span><span lang="en">NASA Space Apps Challenge project</span></p><p><span lang="tr">NASA’nın TEMPO uydusundan gelen verileri yer istasyonlarıyla birleştirip önümüzdeki altı saatin hava kalitesini tahmin eden web uygulaması. Haritası ve sesli asistanı var.</span><span lang="en">A web app that combines data from NASA’s TEMPO satellite with ground stations to forecast air quality for the next six hours, with a map and a voice assistant.</span></p>
+            <ul class="tech"><li>Flask</li><li>React</li><li>Scikit-learn</li><li>NASA API</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/NasaSpaceApp" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+      </article>
+      <article>
+        <div class="stage red"><button type="button" class="shot" data-zoom><img src="img/yangin.webp" width="1400" height="875" alt="Yangın ve dumanı işaretleyen kamera ekranı ve alarm kayıtları" data-alt-en="Camera view marking fire and smoke, with alarm records" loading="lazy"></button></div>
+            <h4><span lang="tr">Yangın ve duman algılama</span><span lang="en">Fire and smoke detection</span></h4>
+            <p><span lang="tr">Kamera görüntüsünde yangın ve dumanı bulup alarm kaydeden sistem. YOLOv8 sürümlerini ve altı farklı sınıflandırma modelini aynı konu üzerinde eğitip karşılaştırdım.</span><span lang="en">A system that finds fire and smoke in camera footage and logs an alarm. I trained and compared YOLOv8 variants and six classification models on the problem.</span></p>
+            <ul class="tech"><li>YOLOv8</li><li>PyTorch</li><li>OpenCV</li><li>Flask</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/YOLOv8-Fire-and-Smoke-Detection" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+      </article>
     </div>
-    <div class="projects-grid">
-
-      <!-- AirMind — FEATURED -->
-      <div class="project-card featured reveal">
-        <div class="project-icon" style="background:rgba(52,211,153,0.1)">🌿</div>
-        <span class="project-badge badge-ai">AI · Mobile</span>
-        <h3 class="project-title">AirMind</h3>
-        <p class="project-desc" data-tr="airmind_desc">
-          AI-powered air quality monitoring platform that predicts AQI using Random Forest ML models and PM2.5/PM10 parameters. Provides personalized health recommendations via a Flutter mobile interface with real-time data dashboards.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Flutter</span>
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Machine Learning</span>
-          <span class="project-tag">Flask</span>
-          <span class="project-tag">Firebase</span>
-          <span class="project-tag">PostgreSQL</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/gazellhatice/AirMind" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </div>
-        <span class="finalist-badge">🏆 Teknofest 2025 Finalist · YÖK & SSB Supported</span>
-      </div>
-
-      <!-- Fire Detection -->
-      <div class="project-card reveal" style="transition-delay:0.1s">
-        <div class="project-icon" style="background:rgba(244,114,182,0.1)">🔥</div>
-        <span class="project-badge badge-cv">Computer Vision</span>
-        <h3 class="project-title">Fire & Smoke Detection</h3>
-        <p class="project-desc" data-tr="fire_desc">
-          YOLOv8-based deep learning system for early fire and smoke detection. Includes dataset preparation, model optimization, and performance evaluation for real-world deployment.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">YOLO</span>
-          <span class="project-tag">Python</span>
-          <span class="project-tag">OpenCV</span>
-          <span class="project-tag">Deep Learning</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/gazellhatice/YOLOv8-Fire-and-Smoke-Detection" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-
-      <!-- Plant Disease -->
-      <div class="project-card reveal" style="transition-delay:0.2s">
-        <div class="project-icon" style="background:rgba(52,211,153,0.1)">🌱</div>
-        <span class="project-badge badge-ml">ML · Vision</span>
-        <h3 class="project-title">Plant Disease Detection</h3>
-        <p class="project-desc" data-tr="plant_desc">
-          Machine learning model that detects plant diseases from leaf images using computer vision techniques. Contributes to precision agriculture and early disease intervention.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">ML</span>
-          <span class="project-tag">Computer Vision</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/gazellhatice/plant_disease_detection" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-
-      <!-- Mood Analysis -->
-      <div class="project-card reveal" style="transition-delay:0.3s">
-        <div class="project-icon" style="background:rgba(124,106,247,0.1)">🧠</div>
-        <span class="project-badge badge-ai">NLP · AI</span>
-        <h3 class="project-title">Mood Analysis with AI</h3>
-        <p class="project-desc" data-tr="mood_desc">
-          AI-driven mood and sentiment analysis system using natural language processing. Analyses emotional patterns from text input to provide actionable insights.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">NLP</span>
-          <span class="project-tag">AI</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/gazellhatice/mood_analysis_with_ai" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-
-      <!-- Hospital Management -->
-      <div class="project-card reveal" style="transition-delay:0.4s">
-        <div class="project-icon" style="background:rgba(56,189,248,0.1)">🏥</div>
-        <span class="project-badge badge-web">Full-Stack</span>
-        <h3 class="project-title">Hospital Management System</h3>
-        <p class="project-desc" data-tr="hospital_desc">
-          Full-stack hospital management system with modules for patient records, appointment scheduling, and staff management. Built with a RESTful architecture.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Java</span>
-          <span class="project-tag">Spring Boot</span>
-          <span class="project-tag">SQL</span>
-          <span class="project-tag">REST API</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/gazellhatice/Hospital-Management-System" target="_blank" class="project-link">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-
+    <div class="pair plain">
+      <article>
+            <h4><span lang="tr">Bitki hastalığı tespiti</span><span lang="en">Plant disease detection</span></h4>
+            <p><span lang="tr">Yaprağın fotoğrafını yüklüyorsunuz; uygulama hastalığı tahmin edip sonucu PDF rapor olarak veriyor. Canlı kamera seçeneği de var.</span><span lang="en">Upload a photo of a leaf and the app predicts the disease and hands you the result as a PDF report. There is a live camera option too.</span></p>
+            <ul class="tech"><li>TensorFlow Lite</li><li>PyTorch</li><li>Flask</li><li>OpenCV</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/plant_disease_detection" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+      </article>
+      <article>
+            <h4><span lang="tr">Yüzden duygu analizi</span><span lang="en">Mood analysis from faces</span></h4>
+            <p><span lang="tr">İki fotoğraftaki kişinin aynı olup olmadığını kontrol eden, yaş ve baskın duyguyu tahmin eden masaüstü uygulaması.</span><span lang="en">A desktop app that checks whether two photos show the same person and estimates age and dominant emotion.</span></p>
+            <ul class="tech"><li>Python</li><li>DeepFace</li><li>Tkinter</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/mood_analysis_with_ai" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+      </article>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="reveal">
-      <p class="section-label" data-tr="exp_label">Experience</p>
-      <h2 class="section-title" data-tr="exp_title">Where I've worked.</h2>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <p class="timeline-date">Aug 2025 – Sep 2025</p>
-        <p class="timeline-company">EHSİM Electronic Warfare Systems</p>
-        <p class="timeline-role" data-tr="exp1_role">Software Engineer Intern · Ankara</p>
-        <p class="timeline-desc" data-tr="exp1_desc">Built a RAG-based document search chatbot using large language models for the AI software team.</p>
-        <div class="timeline-tags"><span class="project-tag">LLM</span><span class="project-tag">RAG</span><span class="project-tag">Python</span></div>
+  <section class="group" id="web">
+    <div class="group-head"><h3><span lang="tr">Web ve backend</span><span lang="en">Web and backend</span></h3><p><span lang="tr">Java ve Python ile geliştirdiğim sunucu uygulamaları ve panelleri. Ekran görselleri temsili çizimdir.</span><span lang="en">Server applications and panels I built in Java and Python. Screen images are illustrations.</span></p></div>
+    <article class="feature">
+      <div class="stage rose diagram">
+        <svg viewBox="0 0 900 480" role="img" aria-label="QuantumCalc: API Gateway, gRPC, Core Math, Advanced Math, Statistics, Kafka, History, Redis">
+          <defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+          <g class="w"><path d="M150 205H193"/><path d="M366 190C420 190 400 65 453 65"/><path d="M366 205H453"/><path d="M366 220C420 220 400 345 453 345"/><path d="M646 65H713"/><path d="M646 205H713"/><path d="M646 345H713"/><path d="M551 377V411"/><path d="M456 444H369"/><path d="M196 444H159"/><path d="M281 237V411"/></g>
+          <rect class="o" x="10" y="173" width="140" height="64" rx="8"/><text x="80" y="201">HTTP</text><text class="s" x="80" y="222">JSON</text><rect class="r" x="196" y="173" width="170" height="64" rx="8"/><text x="281" y="201">API Gateway</text><text class="s" x="281" y="222">Resilience4j</text>
+          <rect class="b" x="456" y="33" width="190" height="64" rx="8"/><text x="551" y="61">Core Math</text><text class="s" x="551" y="82">Spring Boot</text><rect class="b" x="456" y="173" width="190" height="64" rx="8"/><text x="551" y="201">Advanced Math</text><text class="s" x="551" y="222">Spring Boot</text><rect class="b" x="456" y="313" width="190" height="64" rx="8"/><text x="551" y="341">Statistics</text><text class="s" x="551" y="362">Spring Boot</text>
+          <rect class="o" x="716" y="33" width="174" height="64" rx="8"/><text x="803" y="71">PostgreSQL</text><rect class="o" x="716" y="173" width="174" height="64" rx="8"/><text x="803" y="211">MongoDB</text><rect class="o" x="716" y="313" width="174" height="64" rx="8"/><text x="803" y="351">MongoDB</text>
+          <rect class="r" x="456" y="414" width="190" height="60" rx="8"/><text x="551" y="450">Kafka</text><rect class="b" x="196" y="414" width="170" height="60" rx="8"/><text x="281" y="450">History</text><rect class="o" x="10" y="414" width="146" height="60" rx="8"/><text x="83" y="450">Redis</text>
+        </svg>
       </div>
-
-      <div class="timeline-item reveal">
-        <p class="timeline-date">Jan 2025 – Jun 2025</p>
-        <p class="timeline-company">Garanti BBVA Technology</p>
-        <p class="timeline-role" data-tr="exp2_role">Support Assistant – Payment Systems · Istanbul</p>
-        <p class="timeline-desc" data-tr="exp2_desc">Part of the credit card application team working with JCL, database management, and mainframe systems.</p>
-        <div class="timeline-tags"><span class="project-tag">JCL</span><span class="project-tag">Mainframe</span><span class="project-tag">Database</span></div>
+      <div class="copy">
+            <h4>QuantumCalc</h4>
+            <p><span lang="tr">Hesap makinesi bahane, asıl konu dağıtık sistem. Her işlem türü kendi veri tabanı olan ayrı bir mikroservis; biri devre dışı kalsa da diğerleri çalışmaya devam ediyor.</span><span lang="en">The calculator is the excuse; the distributed system is the point. Each kind of operation is its own microservice with its own database, and when one goes down the rest keep working.</span></p><p><span lang="tr">Sonuç gRPC ile hemen dönüyor, işlem geçmişi Kafka üzerinden arka planda kaydediliyor. Her istek Zipkin ile baştan sona izlenebiliyor.</span><span lang="en">Results return immediately over gRPC while the history is saved in the background through Kafka. Every request can be traced end to end with Zipkin.</span></p>
+            <ul class="tech"><li>Java</li><li>Spring Boot</li><li>gRPC</li><li>Kafka</li><li>Redis</li><li>Kubernetes</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/quantumcalc" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
       </div>
-
-      <div class="timeline-item reveal">
-        <p class="timeline-date">Sep 2023 – Jan 2025</p>
-        <p class="timeline-company">Garanti BBVA Technology</p>
-        <p class="timeline-role" data-tr="exp3_role">Support Assistant – Digital Solutions · Istanbul</p>
-        <p class="timeline-desc" data-tr="exp3_desc">Worked in the mobile application and website team building digital products for millions of users.</p>
-        <div class="timeline-tags"><span class="project-tag">Mobile</span><span class="project-tag">Web</span></div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <p class="timeline-date">Apr 2023 – Aug 2023</p>
-        <p class="timeline-company">ON Software</p>
-        <p class="timeline-role" data-tr="exp4_role">Software Engineer Intern · Ankara</p>
-        <p class="timeline-desc" data-tr="exp4_desc">Worked on web development with PHP and JavaScript, SEO, digital marketing, and Flutter mobile application development.</p>
-        <div class="timeline-tags"><span class="project-tag">PHP</span><span class="project-tag">JavaScript</span><span class="project-tag">Flutter</span><span class="project-tag">SEO</span></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ACHIEVEMENTS -->
-  <section id="achievements">
-    <div class="reveal">
-      <p class="section-label" data-tr="ach_label">Achievements</p>
-      <h2 class="section-title" data-tr="ach_title">Recognition &<br>milestones.</h2>
-    </div>
-    <div class="achievements-grid">
-      <div class="achievement-card reveal">
-        <div class="achievement-icon">🏆</div>
-        <p class="achievement-title" data-tr="ach1_title">Teknofest 2025 Finalist</p>
-        <p class="achievement-org" data-tr="ach1_org">Environment & Energy Technologies · AI-powered AirMind platform</p>
-      </div>
-      <div class="achievement-card reveal" style="transition-delay:0.1s">
-        <div class="achievement-icon">🎓</div>
-        <p class="achievement-title" data-tr="ach2_title">YÖK & SSB AI Thesis Program</p>
-        <p class="achievement-org" data-tr="ach2_org">National-level AI research program aligned with defense and sustainability — 2024/25</p>
-      </div>
-      <div class="achievement-card reveal" style="transition-delay:0.2s">
-        <div class="achievement-icon">🌟</div>
-        <p class="achievement-title" data-tr="ach3_title">Successful Projects Award</p>
-        <p class="achievement-org" data-tr="ach3_org">Doğu Akdeniz Kalkınma Ajansı · Entrepreneur Development Program</p>
-      </div>
-      <div class="achievement-card reveal" style="transition-delay:0.3s">
-        <div class="achievement-icon">🚀</div>
-        <p class="achievement-title" data-tr="ach4_title">BTM Startup Day Award</p>
-        <p class="achievement-org" data-tr="ach4_org">Bilgiyi Ticarileştirme Merkezi · Regional innovation program — 2023</p>
-      </div>
-      <div class="achievement-card reveal" style="transition-delay:0.4s">
-        <div class="achievement-icon">👩‍💻</div>
-        <p class="achievement-title" data-tr="ach5_title">Head of Education Commission</p>
-        <p class="achievement-org" data-tr="ach5_org">AI Community, İnönü University · Organized workshops, hackathons, AI trainings</p>
-      </div>
-      <div class="achievement-card reveal" style="transition-delay:0.5s">
-        <div class="achievement-icon">🤝</div>
-        <p class="achievement-title" data-tr="ach6_title">Professional Mentor</p>
-        <p class="achievement-org" data-tr="ach6_org">LEARNECO W-Energy & Habitat Association · Teaching AI literacy to youth for 3 years</p>
-      </div>
+    </article>
+    <div class="rows">
+      <article>
+        <button type="button" class="shot" data-zoom><img src="img/kutuphane.webp" width="1400" height="753" alt="Kütüphane yönetim sisteminin kitap listesi" data-alt-en="Book list in the library system" loading="lazy"></button>
+        <div>
+            <h4><span lang="tr">Kütüphane yönetim sistemi</span><span lang="en">Library management system</span></h4>
+            <p><span lang="tr">Kitap, yazar, yayınevi ve ödünç kayıtlarını yöneten panel ile arkasındaki REST API. Stok kuralları, doğrulama ve testler sunucu tarafında.</span><span lang="en">An admin panel for books, authors, publishers and loans, and the REST API behind it. Stock rules, validation and tests live on the server.</span></p>
+            <ul class="tech"><li>Java</li><li>Spring Boot</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/library-app" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+        </div>
+      </article>
+      <article>
+        <button type="button" class="shot" data-zoom><img src="img/hastane.webp" width="1400" height="744" alt="Hastane sisteminin doktor paneli" data-alt-en="Doctor panel of the hospital system" loading="lazy"></button>
+        <div>
+            <h4><span lang="tr">Hastane yönetim sistemi</span><span lang="en">Hospital management system</span></h4>
+            <p><span lang="tr">Müdür, doktor, resepsiyon ve hasta için dört ayrı panel: randevu, reçete, ziyaretçi ve şikâyet kayıtları tek sistemde.</span><span lang="en">Four separate panels for manager, doctor, reception and patient, with appointments, prescriptions, visitors and complaints in one system.</span></p>
+            <ul class="tech"><li>Java</li><li>Spring Boot</li><li>React</li><li>Tailwind CSS</li><li>PostgreSQL</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/Hospital-Management-System" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+        </div>
+      </article>
+      <article>
+        <button type="button" class="shot" data-zoom><img src="img/blokzincir.webp" width="1400" height="817" alt="Dijital kimlik sisteminin işlem zinciri" data-alt-en="Transaction chain of the digital identity system" loading="lazy"></button>
+        <div>
+            <h4><span lang="tr">Blokzincir ile dijital kimlik</span><span lang="en">Digital identity on a blockchain</span></h4>
+            <p><span lang="tr">Kullanıcının işlemlerini sonradan değiştirilemeyen bir zincire yazan kimlik doğrulama uygulaması. Blokzincirin kendisini de Python ile yazdım.</span><span lang="en">An identity app that writes user actions to a chain that cannot be altered later. I wrote the blockchain itself in Python too.</span></p>
+            <ul class="tech"><li>Python</li><li>Flask</li><li>React</li><li>PostgreSQL</li><li>JWT</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/Blockchain_Project" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-glow"></div>
-    <p class="section-label reveal" style="justify-content:center" data-tr="contact_label">Get in Touch</p>
-    <h2 class="contact-title reveal" data-tr="contact_title">Let's build something<br>together.</h2>
-    <p class="contact-sub reveal" data-tr="contact_sub">Open to opportunities in AI, mobile development, and full-stack engineering. Let's connect!</p>
-    <div class="contact-links reveal">
-      <a href="mailto:hgazegazel@gmail.com" class="contact-chip">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        hgazegazel@gmail.com
-      </a>
-      <a href="https://github.com/gazellhatice" target="_blank" class="contact-chip">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/haticegazel" target="_blank" class="contact-chip">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="tel:+905534349250" class="contact-chip">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +90 553 434 92 50
-      </a>
-    </div>
+  <section class="group" id="veri">
+    <div class="group-head"><h3><span lang="tr">Veri analitiği</span><span lang="en">Data analytics</span></h3><p><span lang="tr">Müşteri, satış ve tüketim verileri üzerine analizler.</span><span lang="en">Analyses of customer, sales and consumption data.</span></p></div>
+    <article class="data">
+      <div class="strip" tabindex="0" role="group" aria-label="Grafikler / Charts">
+        <button type="button" class="shot" data-zoom><img src="img/veri-yonetim.webp" width="1400" height="875" alt="Ciro, müşteri ve bölge rakamlarını gösteren yönetim paneli" data-alt-en="Management dashboard with revenue, customers and regions" loading="lazy"></button>
+        <button type="button" class="shot" data-zoom><img src="img/veri-segment.webp" width="1400" height="875" alt="Elektrik tüketimi ve geç ödeme oranına göre müşteri grupları" data-alt-en="Customer segments by consumption and late payment" loading="lazy"></button>
+        <button type="button" class="shot" data-zoom><img src="img/veri-urun.webp" width="1400" height="875" alt="Ürün ailesi, konsept ve fiyat düzeyine göre ciro" data-alt-en="Revenue by product family, concept and price level" loading="lazy"></button>
+        <button type="button" class="shot" data-zoom><img src="img/veri-tuketim.webp" width="1400" height="875" alt="İlçelere göre aylık ortalama elektrik tüketimi" data-alt-en="Average monthly electricity use by district" loading="lazy"></button>
+      </div>
+      <div class="copy">
+            <h4><span lang="tr">İTÜ İleri Veri Analitiği çalışmaları</span><span lang="en">ITU Advanced Data Analytics case studies</span></h4>
+            <p><span lang="tr">İstanbul Teknik Üniversitesi programında hazırladığım vaka çalışmaları: banka müşterileri, elektrik tüketimi ve satış verileri. Veriyi temizledim, müşterileri grupladım ve sonuçları karar vericinin okuyabileceği panellere döktüm.</span><span lang="en">Case studies I prepared in the Istanbul Technical University program, on bank customers, electricity use and sales. I cleaned the data, segmented the customers and turned the results into dashboards a decision maker can read.</span></p>
+            <ul class="tech"><li>Python</li><li>Pandas</li><li>Matplotlib</li></ul>
+            <p class="links"><a href="https://github.com/gazellhatice/itusem-ileri-veri-analitigi" target="_blank" rel="noopener"><span lang="tr">Kodunu gör</span><span lang="en">View the code</span></a></p>
+      </div>
+    </article>
   </section>
 
-  <footer>
-    <span>© 2025 Hatice Gazel</span>
-    <span data-tr="footer_made">Designed & built with ♥</span>
-    <span>Ankara, Turkey 🇹🇷</span>
-  </footer>
+  <section class="group" id="diger">
+    <div class="group-head"><h3><span lang="tr">Diğer çalışmalar</span><span lang="en">More work</span></h3><p><span lang="tr">Öğrenirken geliştirdiğim küçük projeler.</span><span lang="en">Smaller projects I built while learning.</span></p></div>
+    <ul class="more">
+      <li><a href="https://github.com/gazellhatice/JPAe_coffee" target="_blank" rel="noopener"><span lang="tr">JPAe Coffee</span><span lang="en">JPAe Coffee</span></a><p><span lang="tr">Sipariş ekranı ve yönetim paneli olan kahve dükkânı. Java, JPA, GlassFish.</span><span lang="en">A coffee shop with ordering and an admin panel. Java, JPA, GlassFish.</span></p></li>
+      <li><a href="https://github.com/gazellhatice/Flutter-Firebase-CRUD-Auth" target="_blank" rel="noopener"><span lang="tr">Flutter ve Firebase ile üyelik sistemi</span><span lang="en">User accounts with Flutter and Firebase</span></a><p><span lang="tr">Kayıt, giriş ve anlık veri işlemleri olan mobil uygulama.</span><span lang="en">A mobile app with sign-up, sign-in and real-time data.</span></p></li>
+      <li><a href="https://github.com/gazellhatice/Distributed-Systems" target="_blank" rel="noopener"><span lang="tr">Dağıtık sistemler</span><span lang="en">Distributed systems</span></a><p><span lang="tr">Paralel ve dağıtık hesaplama üzerine uygulamalar.</span><span lang="en">Exercises in parallel and distributed computing.</span></p></li>
+      <li><a href="https://github.com/gazellhatice/kayisi.v1i.yolov8-" target="_blank" rel="noopener"><span lang="tr">Kayısı algılama</span><span lang="en">Apricot detection</span></a><p><span lang="tr">Kayısı fotoğrafları üzerinde YOLOv8 ile nesne algılama denemesi.</span><span lang="en">An object detection experiment with YOLOv8 on apricot photos.</span></p></li>
+    </ul>
+    <p class="links"><a href="https://github.com/gazellhatice?tab=repositories" target="_blank" rel="noopener"><span lang="tr">GitHub’daki tüm projelerim</span><span lang="en">All my projects on GitHub</span></a></p>
+  </section>
+</section>
 
-  <script>
-    // Cursor
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    function animateCursor() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      cursor.style.left = mx + 'px';
-      cursor.style.top = my + 'px';
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-    document.querySelectorAll('a, button, .project-card, .skill-pill').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '52px'; ring.style.height = '52px'; });
-      el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; });
-    });
+<section class="work" id="deneyim">
+  <h2><span lang="tr">Deneyim</span><span lang="en">Experience</span></h2>
+  <ol>
+    <li><div class="org"><h3><span lang="tr">EHSİM Elektronik Harp Sistemleri</span><span lang="en">EHSİM Electronic Warfare Systems</span></h3><p>Ankara</p><p><span lang="tr">Ağu – Eyl 2025</span><span lang="en">Aug – Sep 2025</span></p></div><div>
+      <div class="role"><h4><span lang="tr">Yazılım Mühendisliği Stajyeri</span><span lang="en">Software Engineer Intern</span></h4><p><span lang="tr">Büyük dil modelleri ve RAG mimarisiyle, dokümanlarda arama yapıp soruları yanıtlayan bir yapay zekâ asistanı geliştirdim.</span><span lang="en">Developed an AI assistant that searches documents and answers questions, using large language models and retrieval-augmented generation (RAG).</span></p></div>
+    </div></li>
+    <li><div class="org"><h3><span lang="tr">Garanti BBVA Teknoloji</span><span lang="en">Garanti BBVA Technology</span></h3><p><span lang="tr">İstanbul</span><span lang="en">Istanbul</span></p><p><span lang="tr">Haz 2023 – Tem 2025</span><span lang="en">Jun 2023 – Jul 2025</span></p></div><div>
+      <div class="role"><h4><span lang="tr">Uzun Dönem Stajyer, Ödeme Sistemleri</span><span lang="en">Long-Term Intern, Payment Systems</span></h4><p class="when"><span lang="tr">Oca – Tem 2025</span><span lang="en">Jan – Jul 2025</span></p><p><span lang="tr">Kredi kartı başvuru sürecinin uçtan uca yönetiminde görev alan ekipteydim. Yüksek erişilebilirlikli ödeme sistemlerinde JCL, mainframe ve veri tabanı çalışmalarına katkı sağladım.</span><span lang="en">Worked on the end-to-end credit card application process and on high-availability payment systems, with JCL, mainframe technologies and database management.</span></p></div>
+      <div class="role"><h4><span lang="tr">Uzun Dönem Stajyer, Dijital Çözümler</span><span lang="en">Long-Term Intern, Digital Solutions</span></h4><p class="when"><span lang="tr">Eyl 2023 – Oca 2025</span><span lang="en">Sep 2023 – Jan 2025</span></p><p><span lang="tr">Milyonlarca müşterinin kullandığı mobil ve web bankacılığı ürünlerinin geliştirilmesine farklı ekiplerle birlikte katkı sağladım.</span><span lang="en">Contributed to mobile and web banking products used by millions of customers, together with cross-functional teams.</span></p></div>
+      <div class="role"><h4><span lang="tr">Yazılım Mühendisliği Stajyeri</span><span lang="en">Software Engineer Intern</span></h4><p class="when"><span lang="tr">Haz – Eyl 2023</span><span lang="en">Jun – Sep 2023</span></p><p><span lang="tr">Çevik yazılım geliştirme, fintek, sürdürülebilirlik ve güvenlik alanlarında üç aylık kapsamlı eğitim aldım.</span><span lang="en">Completed a three-month program covering agile software development, fintech, sustainability and security.</span></p></div>
+    </div></li>
+    <li><div class="org"><h3><span lang="tr">ON Yazılım</span><span lang="en">ON Software</span></h3><p>Ankara</p><p><span lang="tr">Mar – Haz 2023</span><span lang="en">Mar – Jun 2023</span></p></div><div>
+      <div class="role"><h4><span lang="tr">Yazılım Mühendisliği Stajyeri</span><span lang="en">Software Engineer Intern</span></h4><p><span lang="tr">PHP ve JavaScript ile web uygulamaları geliştirdim, Flutter ile mobil uygulama sürecine katkı sağladım.</span><span lang="en">Developed web applications in PHP and JavaScript and contributed to mobile development with Flutter.</span></p></div>
+    </div></li>
+    <li><div class="org"><h3>QNB Finansbank</h3><p>Mersin</p><p><span lang="tr">Ağu 2022</span><span lang="en">Aug 2022</span></p></div><div>
+      <div class="role"><h4><span lang="tr">Finans Stajyeri</span><span lang="en">Finance Intern</span></h4><p><span lang="tr">Finansal raporlama ve iç süreçlerde ekibe destek verdim.</span><span lang="en">Supported the team with financial reporting and internal processes.</span></p></div>
+    </div></li>
+  </ol>
+</section>
 
-    // Nav scroll
-    window.addEventListener('scroll', () => {
-      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
-    });
+<section class="awards" id="oduller">
+  <h2><span lang="tr">Ödüller ve gönüllülük</span><span lang="en">Awards and volunteering</span></h2>
+  <ul>
+    <li><p class="yr">2025</p><div><h3><span lang="tr">Teknofest finalisti</span><span lang="en">Teknofest finalist</span></h3><p><span lang="tr">Çevre ve Enerji Teknolojileri Yarışması, AIRMIND projesiyle.</span><span lang="en">Environment and Energy Technologies, with AIRMIND.</span></p></div></li>
+    <li><p class="yr">2024–25</p><div><h3><span lang="tr">SAYZEK Üstün Başarı Ödülü</span><span lang="en">SAYZEK Outstanding Achievement Award</span></h3><p><span lang="tr">YÖK ve SSB’nin ulusal Yapay Zekâ Tez Programı.</span><span lang="en">The national AI Thesis Program run by YÖK and SSB.</span></p></div></li>
+    <li><p class="yr">2024</p><div><h3><span lang="tr">Gönüllü eğitmen, Habitat Derneği</span><span lang="en">Volunteer instructor, Habitat Association</span></h3><p><span lang="tr">Yapay zekâ okuryazarlığı dersleri verdim, katılımcıların projelerine mentorluk yaptım.</span><span lang="en">Taught AI literacy and mentored participants’ projects.</span></p></div></li>
+    <li><p class="yr">2023–24</p><div><h3><span lang="tr">Eğitim ve proje başkanı, Yapay Zekâ Topluluğu</span><span lang="en">Head of education and projects, University AI Community</span></h3><p><span lang="tr">Üniversitede atölyeler ve hackathonlar düzenledim.</span><span lang="en">Organised workshops and hackathons at university.</span></p></div></li>
+    <li><p class="yr">2023</p><div><h3><span lang="tr">BTM Startup Day Ödülü</span><span lang="en">BTM Startup Day Award</span></h3><p><span lang="tr">Bilgiyi Ticarileştirme Merkezi.</span><span lang="en">Bilgiyi Ticarileştirme Merkezi (BTM), Istanbul.</span></p></div></li>
+    <li><p class="yr">2022–23</p><div><h3><span lang="tr">KIDSI ve Sirius Ekibi kurucusu</span><span lang="en">Founder of KIDSI and Sirius Team</span></h3><p><span lang="tr">Çocuklar için eğitim girişimi. 2022’de DOĞAKA Başarılı Projeler Ödülü aldı.</span><span lang="en">A children’s education startup that won the DOĞAKA Successful Projects Award in 2022.</span></p></div></li>
+  </ul>
+</section>
 
-    // Reveal on scroll
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(r => observer.observe(r));
+<section class="know" id="yetkinlikler">
+  <h2><span lang="tr">Yetkinlikler ve eğitim</span><span lang="en">Skills and education</span></h2>
+  <dl>
+    <div><dt><span lang="tr">Programlama</span><span lang="en">Programming</span></dt><dd>Python, Java, SQL, TypeScript, JavaScript, C/C++</dd></div>
+    <div><dt><span lang="tr">Backend</span><span lang="en">Backend</span></dt><dd>Spring Boot, Flask, Node.js</dd></div>
+    <div><dt><span lang="tr">Web ve mobil</span><span lang="en">Web and mobile</span></dt><dd>React, Next.js, Flutter</dd></div>
+    <div><dt><span lang="tr">Yapay zekâ</span><span lang="en">AI</span></dt><dd>TensorFlow, Scikit-learn, Hugging Face, OpenCV, YOLO, Pandas, NumPy</dd></div>
+    <div><dt><span lang="tr">Veri tabanı</span><span lang="en">Databases</span></dt><dd>PostgreSQL, MySQL, MongoDB, Firebase</dd></div>
+    <div><dt><span lang="tr">Araçlar</span><span lang="en">Tools</span></dt><dd>Git, Docker, Kubernetes, Postman</dd></div>
+    <div><dt><span lang="tr">Eğitim</span><span lang="en">Education</span></dt><dd><span lang="tr">İnönü Üniversitesi, Yazılım Mühendisliği (2026)<br>Anadolu Üniversitesi, Havacılık Yönetimi (devam ediyor)</span><span lang="en">İnönü University, Software Engineering (2026)<br>Anadolu University, Aviation Management (in progress)</span></dd></div>
+    <div><dt><span lang="tr">Sertifikalar</span><span lang="en">Certifications</span></dt><dd><span lang="tr">Future Talent Program, UP School<br>İleri Veri Analitiği, İstanbul Teknik Üniversitesi<br>Veri Bilimi ve Siber Güvenlik Kampları, Huawei<br>Dijital Kalkınma Akademisi, Türkiye Kalkınma ve Yatırım Bankası<br>İleri Yapay Zekâ, IBM<br>Ticari İHA Pilot Lisansı, SHGM</span><span lang="en">Future Talent Program, UP School<br>Advanced Data Analytics, Istanbul Technical University<br>Data Science and Cyber Security Bootcamps, Huawei<br>Digital Development Academy, Development and Investment Bank of Türkiye<br>Advanced AI, IBM<br>Commercial UAV Pilot License, SHGM</span></dd></div>
+    <div><dt><span lang="tr">Yabancı diller</span><span lang="en">Languages</span></dt><dd><span lang="tr">İngilizce (ileri), Almanca (B1), Fransızca (A2)</span><span lang="en">Turkish (native), English (advanced), German (B1), French (A2)</span></dd></div>
+  </dl>
+</section>
+</main>
 
-    // Translations
-    const tr = {
-      en: {
-        nav_about: 'About', nav_projects: 'Projects', nav_experience: 'Experience', nav_contact: 'Contact',
-        hero_status: 'Available for opportunities',
-        hero_eyebrow: 'Software Engineer · AI & Mobile',
-        hero_desc: 'Building <strong>AI-powered applications</strong> and scalable software solutions. Focused on mobile development, machine learning, and creating technology for social good.',
-        hero_cta1: 'View Projects ↓', hero_cta2: 'Get in Touch', hero_scroll: 'Scroll',
-        about_label: 'About Me', about_title: 'Passionate builder.<br>Curious explorer.',
-        about_p1: 'I\'m a <strong>Software Engineer</strong> graduated from İnönü University (06.2026) with hands-on industry experience at Garanti BBVA Technology and EHSİM. I specialise in AI, mobile development, and full-stack engineering.',
-        about_p2: 'My work spans from building <strong>RAG-based chatbots</strong> and computer vision systems to developing Flutter mobile apps with machine learning backends. I aim to build technology that creates real-world impact.',
-        stat1: 'Years of experience', stat2: 'AI/ML Projects', stat3: 'Industry roles', stat4: 'Award winner',
-        skills_label: 'Tech Stack', legend_lang: 'Languages', legend_fw: 'Frameworks', legend_tools: 'Tools', legend_db: 'Database',
-        proj_label: 'Personal Projects', proj_title: 'Things I\'ve built.', proj_all: 'All on GitHub →',
-        airmind_desc: 'AI-powered air quality monitoring platform that predicts AQI using Random Forest ML models and PM2.5/PM10 parameters. Provides personalized health recommendations via a Flutter mobile interface with real-time data dashboards.',
-        fire_desc: 'YOLOv8-based deep learning system for early fire and smoke detection. Includes dataset preparation, model optimization, and performance evaluation for real-world deployment.',
-        plant_desc: 'Machine learning model that detects plant diseases from leaf images using computer vision techniques. Contributes to precision agriculture and early disease intervention.',
-        mood_desc: 'AI-driven mood and sentiment analysis system using natural language processing. Analyses emotional patterns from text input to provide actionable insights.',
-        hospital_desc: 'Full-stack hospital management system with modules for patient records, appointment scheduling, and staff management. Built with a RESTful architecture.',
-        exp_label: 'Experience', exp_title: 'Where I\'ve worked.',
-        exp1_role: 'Software Engineer Intern · Ankara', exp1_desc: 'Built a RAG-based document search chatbot using large language models for the AI software team.',
-        exp2_role: 'Support Assistant – Payment Systems · Istanbul', exp2_desc: 'Part of the credit card application team working with JCL, database management, and mainframe systems.',
-        exp3_role: 'Support Assistant – Digital Solutions · Istanbul', exp3_desc: 'Worked in the mobile application and website team building digital products for millions of users.',
-        exp4_role: 'Software Engineer Intern · Ankara', exp4_desc: 'Worked on web development with PHP and JavaScript, SEO, digital marketing, and Flutter mobile application development.',
-        ach_label: 'Achievements', ach_title: 'Recognition &<br>milestones.',
-        ach1_title: 'Teknofest 2025 Finalist', ach1_org: 'Environment & Energy Technologies · AI-powered AirMind platform',
-        ach2_title: 'YÖK & SSB AI Thesis Program', ach2_org: 'National-level AI research program aligned with defense and sustainability — 2024/25',
-        ach3_title: 'Successful Projects Award', ach3_org: 'Doğu Akdeniz Kalkınma Ajansı · Entrepreneur Development Program',
-        ach4_title: 'BTM Startup Day Award', ach4_org: 'Bilgiyi Ticarileştirme Merkezi · Regional innovation program — 2023',
-        ach5_title: 'Head of Education Commission', ach5_org: 'AI Community, İnönü University · Organized workshops, hackathons, AI trainings',
-        ach6_title: 'Professional Mentor', ach6_org: 'LEARNECO W-Energy & Habitat Association · Teaching AI literacy to youth for 3 years',
-        contact_label: 'Get in Touch', contact_title: 'Let\'s build something<br>together.', contact_sub: 'Open to opportunities in AI, mobile development, and full-stack engineering. Let\'s connect!',
-        footer_made: 'Designed & built with ♥'
-      },
-      tr: {
-        nav_about: 'Hakkımda', nav_projects: 'Projeler', nav_experience: 'Deneyim', nav_contact: 'İletişim',
-        hero_status: 'Fırsatlara açığım',
-        hero_eyebrow: 'Yazılım Mühendisi · Yapay Zeka & Mobil',
-        hero_desc: '<strong>Yapay zeka destekli uygulamalar</strong> ve ölçeklenebilir yazılım çözümleri geliştiriyorum. Mobil geliştirme, makine öğrenmesi ve sosyal fayda odaklı teknoloji üretmeye odaklanıyorum.',
-        hero_cta1: 'Projeleri Gör ↓', hero_cta2: 'İletişime Geç', hero_scroll: 'Aşağı',
-        about_label: 'Hakkımda', about_title: 'Tutkulu bir geliştirici.<br>Meraklı bir keşifçi.',
-        about_p1: 'İnönü Üniversitesi <strong>Yazılım Mühendisliği</strong> mezunuyum (06.2026). Garanti BBVA Teknoloji ve EHSİM\'de elde ettiğim sektör deneyimleriyle yapay zeka, mobil geliştirme ve full-stack mühendislikte uzmanlaşıyorum.',
-        about_p2: '<strong>RAG tabanlı chatbot\'lar</strong> ve bilgisayarla görme sistemleri geliştirmekten Flutter mobil uygulamaları oluşturmaya kadar geniş bir yelpazede çalışıyorum. Gerçek dünya etkisi yaratacak teknolojiler üretmeyi hedefliyorum.',
-        stat1: 'Yıllık deneyim', stat2: 'Yapay Zeka Projesi', stat3: 'Sektör rolü', stat4: 'Ödül kazananı',
-        skills_label: 'Teknoloji Stack\'i', legend_lang: 'Diller', legend_fw: 'Framework\'ler', legend_tools: 'Araçlar', legend_db: 'Veritabanı',
-        proj_label: 'Kişisel Projeler', proj_title: 'Geliştirdiklerim.', proj_all: 'GitHub\'da tümü →',
-        airmind_desc: 'Random Forest makine öğrenmesi modelleri ve PM2.5/PM10 parametreleri kullanarak hava kalitesi indeksini tahmin eden yapay zeka tabanlı platform. Flutter mobil arayüzü ve gerçek zamanlı veri panelleri sunar.',
-        fire_desc: 'Erken yangın ve duman tespiti için YOLOv8 tabanlı derin öğrenme sistemi. Veri seti hazırlama, model optimizasyonu ve gerçek dünya dağıtımı için performans değerlendirmesi içerir.',
-        plant_desc: 'Yaprak görüntülerinden bitki hastalıklarını tespit eden makine öğrenmesi modeli. Hassas tarım ve erken hastalık müdahalesine katkı sağlar.',
-        mood_desc: 'Doğal dil işleme kullanan yapay zeka destekli ruh hali ve duygu analizi sistemi. Metin girdisinden duygusal kalıpları analiz eder.',
-        hospital_desc: 'Hasta kayıtları, randevu yönetimi ve personel modülleriyle tam kapsamlı hastane yönetim sistemi. RESTful mimarisiyle geliştirildi.',
-        exp_label: 'Deneyim', exp_title: 'Çalıştığım yerler.',
-        exp1_role: 'Yazılım Mühendisi Stajyeri · Ankara', exp1_desc: 'Yapay zeka yazılım ekibinde büyük dil modelleri kullanarak RAG tabanlı belge arama chatbotu geliştirdim.',
-        exp2_role: 'Destek Asistanı – Ödeme Sistemleri · İstanbul', exp2_desc: 'Kredi kartı uygulama ekibinde JCL, veritabanı yönetimi ve mainframe sistemleri ile çalıştım.',
-        exp3_role: 'Destek Asistanı – Dijital Çözümler · İstanbul', exp3_desc: 'Mobil uygulama ve web sitesi ekibinde milyonlarca kullanıcı için dijital ürünler geliştirdim.',
-        exp4_role: 'Yazılım Mühendisi Stajyeri · Ankara', exp4_desc: 'PHP ve JavaScript ile web geliştirme, SEO, dijital pazarlama ve Flutter mobil uygulama geliştirme üzerine çalıştım.',
-        ach_label: 'Başarılar', ach_title: 'Ödüller &<br>dönüm noktaları.',
-        ach1_title: 'Teknofest 2025 Finalisti', ach1_org: 'Çevre & Enerji Teknolojileri · Yapay zeka tabanlı AirMind platformu',
-        ach2_title: 'YÖK & SSB Yapay Zeka Tez Programı', ach2_org: 'Savunma ve sürdürülebilirlik odaklı ulusal yapay zeka araştırma programı — 2024/25',
-        ach3_title: 'Başarılı Projeler Ödülü', ach3_org: 'Doğu Akdeniz Kalkınma Ajansı · Girişimci Geliştirme Programı',
-        ach4_title: 'BTM Startup Day Ödülü', ach4_org: 'Bilgiyi Ticarileştirme Merkezi · Bölgesel inovasyon programı — 2023',
-        ach5_title: 'Eğitim ve Proje Komisyonu Başkanı', ach5_org: 'Yapay Zeka Topluluğu, İnönü Üniversitesi · Atölye, hackathon ve yapay zeka eğitimleri',
-        ach6_title: 'Profesyonel Mentor', ach6_org: 'LEARNECO W-Energy & Habitat Derneği · 3 yıl boyunca gençlere yapay zeka okuryazarlığı',
-        contact_label: 'İletişim', contact_title: 'Birlikte bir şeyler<br>inşa edelim.', contact_sub: 'Yapay zeka, mobil geliştirme ve full-stack mühendislikte fırsatlara açığım. Bağlantıya geçelim!',
-        footer_made: 'Tasarlandı & kodlandı ♥'
-      }
-    };
+<footer class="contact" id="iletisim">
+  <h2><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
+  <p><span lang="tr">İş fırsatları ve CV talepleriniz için bana e-posta gönderebilirsiniz.</span><span lang="en">For job opportunities or a copy of my CV, please send me an email.</span></p>
+  <p class="mail"><a href="mailto:hgazegazel@gmail.com">hgazegazel@gmail.com</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/haticegazel" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/gazellhatice" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="end">Hatice Gazel, Ankara, Türkiye</p>
+</footer>
 
-    let currentLang = 'en';
-    function setLang(lang) {
-      currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach((btn, i) => {
-        btn.classList.toggle('active', (i === 0 && lang === 'en') || (i === 1 && lang === 'tr'));
-      });
-      document.querySelectorAll('[data-tr]').forEach(el => {
-        const key = el.getAttribute('data-tr');
-        if (tr[lang][key] !== undefined) el.innerHTML = tr[lang][key];
-      });
-    }
-  </script>
+<dialog id="buyut" aria-label="Görsel / Image"><button type="button" class="kapat"><span lang="tr">Kapat</span><span lang="en">Close</span></button><img src="img/simge.svg" alt=""></dialog>
+<script src="script.js"></script>
 </body>
 </html>
