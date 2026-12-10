@@ -54,10 +54,7 @@ h1 { font-size: clamp(3.6rem, 11.6vw, 12rem); font-weight: 850; font-stretch: 12
 .btn:hover { background: var(--rose); }
 .portrait { grid-area: 1 / 2 / 3 / 3; align-self: end; }
 .portrait img { width: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  .portrait img { animation: gel .9s cubic-bezier(.2, .8, .2, 1) both; }
-  @keyframes gel { from { transform: translateY(14%); } }
-}
+.sat { display: block; }
 
 /* Hakkımda */
 .about, .projects, .work, .know { max-width: calc(var(--max) + 2 * var(--gap)); margin-inline: auto; padding-inline: var(--gap); }
@@ -196,6 +193,80 @@ dialog::backdrop { background: rgb(42 14 21 / .88); }
 dialog img { max-width: 94vw; max-height: 84vh; width: auto; border-radius: 10px; }
 .kapat { display: block; margin: 0 0 10px auto; font: inherit; font-weight: 650; background: #fff; color: var(--red); border: 0; border-radius: 99px; padding: 9px 20px; cursor: pointer; }
 
+/* Açılış animasyonları. .hareketli <head> içinde, .gor ise bölüm görününce script.js ile eklenir */
+.hareketli { --cik: cubic-bezier(.2, .8, .2, 1); --zip: cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes yuksel { from { transform: translateY(115%); } }
+@keyframes gel { from { transform: translateY(16%); } }
+@keyframes ac { from { transform: scaleX(0); } }
+@keyframes belir { from { opacity: 0; } }
+
+/* Giriş: ad satır satır yükselir, bordo alan sağdan açılır, fotoğraf yerine oturur */
+.hareketli .sat { clip-path: inset(-.1em -.1em -.06em); }
+.hareketli .sat > span { display: block; animation: yuksel .8s var(--cik) .1s backwards; }
+.hareketli .sat + .sat > span { animation-delay: .22s; }
+.hareketli .cta { animation: belir .6s ease-out .5s backwards; }
+.hareketli .portrait img { animation: gel .95s var(--cik) .2s backwards; }
+.hareketli .hero { isolation: isolate; background: var(--red); }
+.hareketli .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: var(--yan); background: var(--wine); transform-origin: right; animation: ac .7s var(--cik) backwards; }
+@media (max-width: 560px) { .hareketli .hero::before { visibility: hidden; } }
+
+/* Hakkımda: cümle kırmızıdan bordoya boyanır */
+.hareketli .big { color: transparent; background: linear-gradient(100deg, var(--wine) 50%, var(--red) 50%) 100% 0 / 210% 100%; -webkit-background-clip: text; background-clip: text; transition: background-position 1.3s ease-in-out .15s; }
+.hareketli .big.gor { background-position: 0 0; }
+
+/* Başlıklar kendi satırından yükselir */
+.hareketli h2 { clip-path: inset(-.16em -.1em -.28em); }
+.ic { display: block; }
+.hareketli .ic { translate: 0 135%; transition: translate .75s var(--cik); }
+.hareketli .gor > .ic { translate: 0 0; }
+
+/* Projeler: renkli alan açılır, ekranlar içinden çıkar */
+.hareketli .stage { clip-path: inset(0 100% 0 0 round 14px); transition: clip-path .85s var(--cik); }
+.hareketli .flip .stage { clip-path: inset(0 0 0 100% round 14px); }
+.hareketli .gor .stage { clip-path: inset(0 0 0 0 round 14px); }
+.hareketli .stage .shot { translate: 0 46px; transition: translate .8s var(--cik) .2s; }
+.hareketli .stage .phone { translate: 0 115%; transition-delay: .45s; }
+.hareketli .gor .stage .shot { translate: 0 0; }
+
+/* AIRMIND: telefonlar sırayla gelir */
+.hareketli .phones .shot { opacity: 0; translate: 0 70px; transition: translate .7s var(--cik), opacity .35s; }
+.hareketli .phones.gor .shot { opacity: 1; translate: 0 0; }
+.hareketli .phones .shot:nth-child(2) { transition-delay: .1s; }
+.hareketli .phones .shot:nth-child(3) { transition-delay: .2s; }
+.hareketli .phones .shot:nth-child(4) { transition-delay: .3s; }
+.hareketli .phones .shot:nth-child(5) { transition-delay: .4s; }
+
+/* QuantumCalc: oklar bir isteğin izlediği sırayla belirir */
+.hareketli .diagram .w path { opacity: 0; transition: opacity .3s; }
+.hareketli .gor .diagram .w path { opacity: 1; transition-delay: .7s; }
+.hareketli .gor .diagram .w path:nth-child(n+2) { transition-delay: 1s; }
+.hareketli .gor .diagram .w path:nth-child(n+5) { transition-delay: 1.3s; }
+.hareketli .gor .diagram .w path:nth-child(n+8) { transition-delay: 1.6s; }
+.hareketli .gor .diagram .w path:nth-child(n+9) { transition-delay: 1.9s; }
+
+/* Liste satırları: ayırıcı çizgi soldan çizilir */
+.hareketli :is(.rows article, .more li, .work li, .know dl div) { position: relative; border-top-color: transparent; }
+.hareketli :is(.rows article, .more li, .work li, .know dl div)::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--rose); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--cik); }
+.hareketli :is(.rows article, .more li, .work li, .know dl div).gor::before { transform: none; }
+.hareketli .rows .shot { clip-path: inset(0 100% 0 0 round 8px); transition: clip-path .8s var(--cik) .15s; }
+.hareketli .rows .gor .shot { clip-path: inset(0 0 0 0 round 8px); }
+
+/* Veri: grafikler sağdan kayıp dizilir */
+.hareketli .strip .shot { opacity: 0; translate: 90px 0; transition: translate .8s var(--cik), opacity .4s; }
+.hareketli .strip .shot:nth-child(2) { transition-delay: .14s; }
+.hareketli .strip .shot:nth-child(n+3) { transition-delay: .28s; }
+.hareketli .strip.gor .shot { opacity: 1; translate: 0 0; }
+
+/* Ödüller: yıllar, iletişim: baloncuklar şişer */
+.hareketli .yr { transform-origin: left; scale: 0; transition: scale .5s var(--zip); }
+.hareketli .awards li:nth-child(even) .yr { transition-delay: .12s; }
+.hareketli .gor .yr { scale: 1; }
+.hareketli .balon { scale: 0; transition: scale .6s var(--zip), background .2s; }
+.hareketli .oyun.gor .balon { scale: 1; }
+.hareketli .oyun:not(.oynandi) .t1 { transition-delay: .25s; }
+.hareketli .oyun:not(.oynandi) .t2 { transition-delay: .37s; }
+.hareketli .oyun:not(.oynandi) .t3 { transition-delay: .49s; }
+
 @media (max-width: 860px) {
   .about, .feature, .pair, .awards ul, .work li, .parade .copy { grid-template-columns: minmax(0, 1fr); }
   .parade .copy > *, .parade .copy > h4 { grid-column: 1; grid-row: auto; }
@@ -210,6 +281,7 @@ dialog img { max-width: 94vw; max-height: 84vh; width: auto; border-radius: 10px
   .chips { position: static; flex-wrap: wrap; }
   .chips a { padding: 8px 15px; }
   .group { scroll-margin-top: 0; }
+  .hareketli .strip .shot { translate: 0 40px; }
   .strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px; }
 }
 @media (max-width: 560px) {

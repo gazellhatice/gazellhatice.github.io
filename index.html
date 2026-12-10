@@ -21,12 +21,17 @@
   try { d = localStorage.getItem('dil'); } catch (e) {}
   if (d !== 'tr' && d !== 'en') d = /^tr/i.test(navigator.language || 'tr') ? 'tr' : 'en';
   document.documentElement.lang = d;
+  /* Açılış animasyonları: hareket istemeyende kapalı, script.js gelmezse 3 sn sonra vazgeç */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('hareketli');
+    setTimeout(function () { if (!window.acilis) document.documentElement.classList.remove('hareketli'); }, 3000);
+  }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#icerik"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
@@ -43,7 +48,7 @@
     </div>
   </nav>
   <div class="intro">
-    <h1>Hatice<br>Gazel</h1>
+    <h1><span class="sat"><span>Hatice</span></span> <span class="sat"><span>Gazel</span></span></h1>
     <p class="lead"><span lang="tr">Yazılım mühendisiyim. Kurumsal yazılım, ödeme sistemleri ve yapay zekâ alanlarında deneyimim var.</span><span lang="en">I’m a software engineer with experience in enterprise software, payment systems and artificial intelligence.</span></p>
     <p class="cta"><a class="btn" href="#projeler"><span lang="tr">Projelerime bakın</span><span lang="en">See my projects</span></a><a href="https://github.com/gazellhatice" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/haticegazel" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
@@ -60,7 +65,7 @@
 </section>
 
 <section class="projects" id="projeler">
-  <h2><span lang="tr">Projeler</span><span lang="en">Projects</span></h2>
+  <h2><span class="ic"><span lang="tr">Projeler</span><span lang="en">Projects</span></span></h2>
   <nav class="chips" aria-label="Proje grupları / Project groups">
     <a href="#yayinda"><span lang="tr">Yayında</span><span lang="en">Live</span></a>
     <a href="#yapay-zeka"><span lang="tr">Yapay zekâ</span><span lang="en">AI</span></a>
@@ -244,7 +249,7 @@
 </section>
 
 <section class="work" id="deneyim">
-  <h2><span lang="tr">Deneyim</span><span lang="en">Experience</span></h2>
+  <h2><span class="ic"><span lang="tr">Deneyim</span><span lang="en">Experience</span></span></h2>
   <ol>
     <li><div class="org"><h3><span lang="tr">EHSİM Elektronik Harp Sistemleri</span><span lang="en">EHSİM Electronic Warfare Systems</span></h3><p>Ankara</p><p><span lang="tr">Ağu – Eyl 2025</span><span lang="en">Aug – Sep 2025</span></p></div><div>
       <div class="role"><h4><span lang="tr">Yazılım Mühendisliği Stajyeri</span><span lang="en">Software Engineer Intern</span></h4><p><span lang="tr">Büyük dil modelleri ve RAG mimarisiyle, dokümanlarda arama yapıp soruları yanıtlayan bir yapay zekâ asistanı geliştirdim.</span><span lang="en">Developed an AI assistant that searches documents and answers questions, using large language models and retrieval-augmented generation (RAG).</span></p></div>
@@ -264,7 +269,7 @@
 </section>
 
 <section class="awards" id="oduller">
-  <h2><span lang="tr">Ödüller ve gönüllülük</span><span lang="en">Awards and volunteering</span></h2>
+  <h2><span class="ic"><span lang="tr">Ödüller ve gönüllülük</span><span lang="en">Awards and volunteering</span></span></h2>
   <ul>
     <li><p class="yr">2025</p><div><h3><span lang="tr">Teknofest finalisti</span><span lang="en">Teknofest finalist</span></h3><p><span lang="tr">Çevre ve Enerji Teknolojileri Yarışması, AIRMIND projesiyle.</span><span lang="en">Environment and Energy Technologies, with AIRMIND.</span></p></div></li>
     <li><p class="yr">2024–25</p><div><h3><span lang="tr">SAYZEK Üstün Başarı Ödülü</span><span lang="en">SAYZEK Outstanding Achievement Award</span></h3><p><span lang="tr">YÖK ve SSB’nin ulusal Yapay Zekâ Tez Programı.</span><span lang="en">The national AI Thesis Program run by YÖK and SSB.</span></p></div></li>
@@ -276,7 +281,7 @@
 </section>
 
 <section class="know" id="yetkinlikler">
-  <h2><span lang="tr">Yetkinlikler ve eğitim</span><span lang="en">Skills and education</span></h2>
+  <h2><span class="ic"><span lang="tr">Yetkinlikler ve eğitim</span><span lang="en">Skills and education</span></span></h2>
   <dl>
     <div><dt><span lang="tr">Programlama</span><span lang="en">Programming</span></dt><dd>Python, Java, SQL, TypeScript, JavaScript, C/C++</dd></div>
     <div><dt><span lang="tr">Backend</span><span lang="en">Backend</span></dt><dd>Spring Boot, Flask, Node.js</dd></div>
@@ -292,7 +297,7 @@
 </main>
 
 <footer class="contact" id="iletisim">
-  <h2><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
+  <h2><span class="ic"><span lang="tr">İletişim</span><span lang="en">Contact</span></span></h2>
   <p><span lang="tr">İş fırsatları ve CV talepleriniz için bana e-posta gönderebilirsiniz.</span><span lang="en">For job opportunities or a copy of my CV, please send me an email.</span></p>
   <p class="mail"><a href="mailto:hgazegazel@gmail.com">hgazegazel@gmail.com</a></p>
   <p class="links"><a href="https://www.linkedin.com/in/haticegazel" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/gazellhatice" target="_blank" rel="noopener">GitHub</a></p>
@@ -311,6 +316,6 @@
 </footer>
 
 <dialog id="buyut" aria-label="Görsel / Image"><button type="button" class="kapat"><span lang="tr">Kapat</span><span lang="en">Close</span></button><img src="img/simge.svg" alt=""></dialog>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

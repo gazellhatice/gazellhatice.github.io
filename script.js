@@ -48,6 +48,7 @@
   function mesaj(ad) {
     oyun.querySelectorAll('[data-mesaj]').forEach(function (p) { p.hidden = p.dataset.mesaj !== ad; });
   }
+  oyun.addEventListener('click', function () { oyun.classList.add('oynandi'); });
   function patlat(b) { b.disabled = true; b.classList.add('patla'); }
   function sac() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -86,4 +87,22 @@
     cevap.focus({ preventScroll: true });
   });
   oyun.hidden = false;
+})();
+
+/* Açılış animasyonları: her parça ilk kez göründüğünde bir kez oynar */
+(function () {
+  window.acilis = true;
+  if (!document.documentElement.classList.contains('hareketli')) return;
+  var parcalar = document.querySelectorAll('.big, h2, .feature, .pair > article, .phones, .rows article, .more li, .strip, .work li, .awards li, .know dl div, .oyun');
+  var gozcu = new IntersectionObserver(function (kayitlar) {
+    kayitlar.forEach(function (k) {
+      if (!k.isIntersecting && k.boundingClientRect.top > 0) return;
+      k.target.classList.add('gor');
+      gozcu.unobserve(k.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  parcalar.forEach(function (p) { gozcu.observe(p); });
+  addEventListener('beforeprint', function () {
+    parcalar.forEach(function (p) { p.classList.add('gor'); });
+  });
 })();
