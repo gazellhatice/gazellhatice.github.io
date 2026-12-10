@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#icerik"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
@@ -296,10 +296,21 @@
   <p><span lang="tr">İş fırsatları ve CV talepleriniz için bana e-posta gönderebilirsiniz.</span><span lang="en">For job opportunities or a copy of my CV, please send me an email.</span></p>
   <p class="mail"><a href="mailto:hgazegazel@gmail.com">hgazegazel@gmail.com</a></p>
   <p class="links"><a href="https://www.linkedin.com/in/haticegazel" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/gazellhatice" target="_blank" rel="noopener">GitHub</a></p>
+  <div class="oyun" id="oyun" role="group" aria-label="Neden kırmızı? / Why red?" hidden>
+    <div class="balon soru"><div aria-live="polite">
+      <p data-mesaj="soru"><span lang="tr">Bu site neden kırmızı?</span><span lang="en">Why is this site red?</span></p>
+      <p data-mesaj="yanlis" hidden><span lang="tr">Olmadı, bir daha dene</span><span lang="en">Not quite, try again</span></p>
+      <p data-mesaj="dogru" hidden><span lang="tr">Evet, doğru tahmin! Çünkü en sevdiğim renk kırmızı.</span><span lang="en">Yes, you guessed it! Red is my favourite colour.</span></p>
+      <p data-mesaj="cevap" hidden><span lang="tr">Çünkü en sevdiğim renk kırmızı.</span><span lang="en">Because red is my favourite colour.</span></p>
+    </div><button type="button" data-cevap><span lang="tr">Cevabı gör</span><span lang="en">Show the answer</span></button><button type="button" data-bastan hidden><span lang="tr">Baştan oyna</span><span lang="en">Play again</span></button></div>
+    <button type="button" class="balon tahmin t1"><span lang="tr">Şirketinin rengi</span><span lang="en">Company colour</span></button>
+    <button type="button" class="balon tahmin t2" data-dogru><span lang="tr">En sevdiğin renk</span><span lang="en">Your favourite colour</span></button>
+    <button type="button" class="balon tahmin t3"><span lang="tr">Rastgele seçildi</span><span lang="en">Picked at random</span></button>
+  </div>
   <p class="end">Hatice Gazel, Ankara, Türkiye</p>
 </footer>
 
 <dialog id="buyut" aria-label="Görsel / Image"><button type="button" class="kapat"><span lang="tr">Kapat</span><span lang="en">Close</span></button><img src="img/simge.svg" alt=""></dialog>
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

@@ -166,6 +166,30 @@ h4 ~ p { margin-top: .7em; max-width: 60ch; }
 .contact .links a { color: #fff; }
 .end { margin-top: clamp(56px, 8vw, 112px); }
 
+/* Neden kırmızı? Ölçüler kutunun genişliğine (cqw) bağlı */
+.oyun { position: relative; container-type: inline-size; width: min(100%, 460px); aspect-ratio: 1 / .94; margin: 48px auto 0; }
+.oyun[hidden], .oyun [hidden] { display: none; }
+.balon { position: absolute; border: 0; border-radius: 50%; display: grid; place-content: center; text-align: center; animation: suzul 5s ease-in-out infinite alternate; }
+.soru { left: 18cqw; top: 17cqw; width: 58cqw; height: 58cqw; padding: 6cqw; background: #fff; color: var(--wine); font-size: clamp(1.05rem, 6cqw, 1.7rem); font-weight: 750; line-height: 1.2; }
+.soru button { justify-self: center; margin-top: 8px; font: inherit; font-size: 1rem; font-weight: 600; color: var(--red); background: none; border: 0; padding: 8px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.soru :focus-visible { outline-color: var(--red); }
+.tahmin { width: 27cqw; height: 27cqw; padding: 2cqw; background: var(--wine); color: #fff; font: inherit; font-size: clamp(.82rem, 3.7cqw, 1.05rem); font-weight: 600; line-height: 1.2; cursor: pointer; transition: background .2s; }
+.tahmin:hover { background: #6B1327; }
+.t1 { right: 0; top: 0; animation-delay: -2s; }
+.t2 { right: 0; bottom: 4cqw; animation-delay: -3.4s; }
+.t3 { left: 0; bottom: 0; animation-delay: -1s; }
+.patla { animation: patla .35s ease-out forwards; pointer-events: none; }
+.damla { position: absolute; left: 47cqw; top: 46cqw; border-radius: 50%; background: var(--rose); pointer-events: none; animation: sac 1.5s ease-out forwards; }
+@keyframes suzul { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+@keyframes patla { 40% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; visibility: hidden; } }
+@keyframes sac { from { transform: scale(.4); } to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+@media (min-width: 1100px) {
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); column-gap: 40px; align-content: start; }
+  .contact > * { grid-column: 1; }
+  .contact > .links { align-self: start; }
+  .contact > .oyun { grid-column: 2; grid-row: 1 / span 5; margin: 0; align-self: center; width: 100%; }
+}
+
 /* Görsel büyütme */
 dialog { margin: auto; border: 0; padding: 0; background: none; max-width: 94vw; max-height: 94vh; overflow: visible; }
 dialog::backdrop { background: rgb(42 14 21 / .88); }
@@ -202,7 +226,7 @@ dialog img { max-width: 94vw; max-height: 84vh; width: auto; border-radius: 10px
   .phones .shot { grid-column: span 2; }
   .phones .shot:nth-child(-n+2) { grid-column: span 3; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .balon { animation: none; } .patla { visibility: hidden; } }
 @media (max-width: 400px) {
   .top { gap: 10px; font-size: .86rem; }
   .dil button { padding: 5px 7px; }
@@ -210,4 +234,18 @@ dialog img { max-width: 94vw; max-height: 84vh; width: auto; border-radius: 10px
 @media (max-width: 372px) {
   .top { gap: 7px; padding-inline: 12px; font-size: .76rem; }
   .dil button { padding: 5px 6px; }
+}
+/* Çok dar pencere: dil düğmesi menünün üstünde kendi satırında */
+@media (max-width: 350px) {
+  .top { flex-wrap: wrap; gap: 4px 14px; padding-inline: var(--gap); font-size: .92rem; }
+  .dil { order: -1; }
+  .top::after { content: ""; order: -1; flex-basis: 100%; }
+  .dil button { padding: 5px 10px; }
+  .mail { font-size: clamp(.95rem, 6.3vw, 1.35rem); }
+  h2 { font-size: clamp(1.8rem, 11.5vw, 2.4rem); }
+  .group-head h3 { font-size: 1.4rem; }
+  h2, h3 { overflow-wrap: anywhere; }
+  .tahmin { width: 33cqw; height: 33cqw; padding: 1cqw; font-size: .78rem; }
+  .soru { padding: 4cqw; font-size: 1rem; }
+  .soru button { font-size: .88rem; padding: 4px; margin-top: 4px; }
 }

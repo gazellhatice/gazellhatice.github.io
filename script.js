@@ -37,3 +37,53 @@
     if (e.target !== buyuk) kutu.close();
   });
 })();
+
+/* Neden kırmızı? */
+(function () {
+  var oyun = document.getElementById('oyun');
+  var tahminler = oyun.querySelectorAll('.tahmin');
+  var cevap = oyun.querySelector('[data-cevap]');
+  var bastan = oyun.querySelector('[data-bastan]');
+
+  function mesaj(ad) {
+    oyun.querySelectorAll('[data-mesaj]').forEach(function (p) { p.hidden = p.dataset.mesaj !== ad; });
+  }
+  function patlat(b) { b.disabled = true; b.classList.add('patla'); }
+  function sac() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var birim = oyun.clientWidth / 100;
+    for (var i = 0; i < 18; i++) {
+      var d = document.createElement('span'), aci = i / 18 * Math.PI * 2, boy = 10 + i % 4 * 6, yol = (32 + i % 3 * 7) * birim;
+      d.className = 'damla';
+      d.style.cssText = 'width:' + boy + 'px;height:' + boy + 'px;--x:' + Math.cos(aci) * yol + 'px;--y:' + Math.sin(aci) * yol + 'px';
+      d.addEventListener('animationend', function () { this.remove(); });
+      oyun.prepend(d);
+    }
+  }
+  function bitir(ad) {
+    tahminler.forEach(patlat);
+    mesaj(ad);
+    cevap.hidden = true;
+    bastan.hidden = false;
+    bastan.focus({ preventScroll: true });
+    sac();
+  }
+
+  tahminler.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if ('dogru' in b.dataset) return bitir('dogru');
+      patlat(b);
+      mesaj('yanlis');
+      cevap.focus({ preventScroll: true });
+    });
+  });
+  cevap.addEventListener('click', function () { bitir('cevap'); });
+  bastan.addEventListener('click', function () {
+    tahminler.forEach(function (b) { b.disabled = false; b.classList.remove('patla'); });
+    mesaj('soru');
+    bastan.hidden = true;
+    cevap.hidden = false;
+    cevap.focus({ preventScroll: true });
+  });
+  oyun.hidden = false;
+})();
